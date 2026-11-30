@@ -299,27 +299,25 @@ Primary Branch: main
 
 ## Release workflow
 
-1. Change the code.
-2. Bump `Version:` in `jl-wp-plugins-pack.php`.
-3. Update `JL_WP_PLUGINS_PACK_VERSION`.
-4. Update `CHANGELOG.md`.
-5. Update `README.md` when behavior changes.
-6. Commit and push.
+After the release workflow has been merged into `main`, publish a release as follows:
 
-Example:
+1. Change and review the code locally.
+2. Set the same new version in the plugin `Version:` header and `JL_WP_PLUGINS_PACK_VERSION` constant.
+3. Update `CHANGELOG.md` and update `README.md` when behavior changes.
+4. Run the relevant local checks, then commit and push the changes to `main`.
+5. Create and push a matching version tag. For example, after preparing version `1.5.8` in PowerShell:
 
 ```bash
 git add .
-git commit -m "Add GitHub PowerShell draft generator"
+git commit -m "Prepare version 1.5.8"
 git push
+git tag v1.5.8
+git push origin v1.5.8
 ```
 
-Optional tag:
+Pushing a `v*` tag starts **Actions -> Build and publish plugin release**. It checks that the tag, plugin header, and version constant match; builds `jl-wp-plugins-pack.zip` from the tagged source using `.gitattributes` export rules; excludes development files; and publishes a GitHub Release with generated notes and that ZIP attached. The ZIP filename is the stable asset expected by JL WP Updater. If validation or packaging fails, no release is published. Fix the problem and push a corrected tag; do not reuse a published version number.
 
-```bash
-git tag v1.2.0
-git push origin v1.2.0
-```
+Review the resulting release page and download/install its ZIP on the local WordPress site before using that release on production. GitHub Actions uses the repository's automatically provided token; no personal access token or secret needs to be added.
 
 ## Safety notes
 

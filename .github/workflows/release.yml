@@ -1,0 +1,49 @@
+name: Build and publish plugin release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Verify tag matches plugin version
+        shell: bash
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          header_version="$(sed -n 's/^ *\* Version: *\([^ ]*\).*$/\1/p' jl-wp-plugins-pack.php | head -n 1)"
+          constant_version="$(sed -n "s/^define('JL_WP_PLUGINS_PACK_VERSION', '\([^']*\)').*/\1/p" jl-wp-plugins-pack.php | head -n 1)"
+          if [[ -z "$header_version" || "$header_version" != "$constant_version" || "$tag_version" != "$header_version" ]]; then
+            echo "Tag ($GITHUB_REF_NAME), plugin header ($header_version), and version constant ($constant_version) must match."
+            exit 1
+          fi
+
+      - name: Build clean install ZIP
+        shell: bash
+        run: |
+          git archive --format=zip --prefix=jl-wp-plugins-pack/ "${GITHUB_REF_NAME}" -o jl-wp-plugins-pack.zip
+          unzip -l jl-wp-plugins-pack.zip
+          unzip -Z1 jl-wp-plugins-pack.zip | grep -q '^jl-wp-plugins-pack/jl-wp-plugins-pack.php$'
+          if unzip -Z1 jl-wp-plugins-pack.zip | grep -Eq '(^|/)(tests/|\.gitignore$|\.gitattributes$|test\.txt$)'; then
+            echo 'The install ZIP contains development-only files.'
+            exit 1
+          fi
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "JL WP Plugins Pack ${GITHUB_REF_NAME#v}" \
+            --generate-notes \
+            jl-wp-plugins-pack.zip
