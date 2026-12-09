@@ -76,6 +76,7 @@ jobs:
         shell: bash
         run: |
           git archive --format=zip --prefix=jl-wp-plugins-pack/ HEAD -o jl-wp-plugins-pack.zip
+          zip -d jl-wp-plugins-pack.zip 'jl-wp-plugins-pack/tests/' >/dev/null || [[ $? -eq 12 ]]
           unzip -l jl-wp-plugins-pack.zip
           unzip -Z1 jl-wp-plugins-pack.zip | grep -q '^jl-wp-plugins-pack/jl-wp-plugins-pack.php$'
           if unzip -Z1 jl-wp-plugins-pack.zip | grep -Eq '(^|/)(tests/|\.gitignore$|\.gitattributes$|test\.txt$)'; then
