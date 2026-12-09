@@ -307,6 +307,8 @@ Primary Branch: main
 
 ## Release workflow
 
+Check the repository's [Actions tab](https://github.com/jasrasr/jl-wp-plugins-pack/actions) for build status and [Releases](https://github.com/jasrasr/jl-wp-plugins-pack/releases) for the installable ZIP before checking for updates in WordPress.
+
 Update the plugin header and version constant to the same new stable version, update the changelog and documentation, test, and merge into main. GitHub Actions automatically validates the version, builds the install ZIP, and creates the matching tag and release. Existing releases are skipped; existing tags are never moved. Manual version tag pushes remain supported, as does running the workflow from main via Actions. Review the workflow outcome and test the ZIP on a staging WordPress site before production. No additional token is required.
 
 ## Safety notes
