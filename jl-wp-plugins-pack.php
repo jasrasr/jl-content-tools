@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: JL WP Plugins Pack
- * Description: WordPress content utilities, including excerpts, hashtag linking, AI-assisted posts, GitHub PowerShell drafts, semantic search, polls, Webstats, and optional site utilities.
- * Version: 1.5.7
+ * Description: WordPress content utilities, including excerpts, hashtag linking, AI-assisted posts, GitHub PowerShell drafts, semantic search, content audit, polls, Webstats, and optional site utilities.
+ * Version: 1.5.8
  * Requires at least: 6.2
  * Author: Jason Lamb
  * Primary Branch: main
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('JL_WP_PLUGINS_PACK_VERSION', '1.5.7');
+define('JL_WP_PLUGINS_PACK_VERSION', '1.5.8');
 define('JL_WP_PLUGINS_PACK_PLUGIN_FILE', __FILE__);
 define('JL_WP_PLUGINS_PACK_PLUGIN_DIR', plugin_dir_path(__FILE__));
 
@@ -32,6 +32,8 @@ require_once JL_WP_PLUGINS_PACK_PLUGIN_DIR . 'includes/class-jl-wp-plugins-pack-
 require_once JL_WP_PLUGINS_PACK_PLUGIN_DIR . 'includes/class-jl-wp-plugins-pack-yourls.php';
 require_once JL_WP_PLUGINS_PACK_PLUGIN_DIR . 'includes/class-jl-wp-plugins-pack-custom-404.php';
 require_once JL_WP_PLUGINS_PACK_PLUGIN_DIR . 'includes/class-jl-wp-plugins-pack-visibility.php';
+
+require_once JL_WP_PLUGINS_PACK_PLUGIN_DIR . 'includes/class-jl-wp-plugins-pack-content-audit.php';
 
 register_activation_hook(__FILE__, ['JL_GitHub_PowerShell_Drafts', 'activate']);
 register_deactivation_hook(__FILE__, ['JL_GitHub_PowerShell_Drafts', 'deactivate']);
@@ -51,4 +53,5 @@ add_action('plugins_loaded', static function () {
     new JL_WP_Plugins_Pack_Yourls();
     new JL_WP_Plugins_Pack_Custom_404();
     new JL_WP_Plugins_Pack_Visibility();
+    new JL_WP_Plugins_Pack_Content_Audit();
 });
