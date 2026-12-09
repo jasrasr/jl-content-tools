@@ -3,7 +3,7 @@
 Custom WordPress content utilities for Jason Lamb sites.
 
 Tested up to: 7.1
-Stable tag: 1.5.7
+Stable tag: 1.5.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,14 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 The repository's `assets/` folder contains `icon-128x128.png` and `icon-256x256.png` for normal and high-density plugin icons. The icon draws on the site's blue J and red L logo. [Git Updater reads plugin artwork](https://git-updater.com/knowledge-base/usage/) from this folder at the root of the Git repository for update notices and the View details window. The files need to be on GitHub before Git Updater can display them; a local copy alone does not update GitHub's artwork.
 
 ## Features
+
+### Content Audit
+
+- Open **Tools → JL Content Audit** as an administrator.
+- Select the automation tag or any category and tag; enter comma-separated words or phrases (defaults to I, me, my, mine, myself).
+- Scan published post body text for case-insensitive whole-word matches; code blocks and shortcode markup are excluded. Quoted prose can still match.
+- Review highlighted passages, counts, publication dates and edit links, or export a CSV. No posts are modified.
+- Test category and tag intersection, whole-word matching, CSV export and administrator-only access on a staging site before release. Large archives may require additional scan pagination.
 
 ### Bulk missing excerpts
 
